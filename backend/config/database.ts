@@ -23,7 +23,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
       },
       pool: { min: env.int('DATABASE_POOL_MIN', 2), max: env.int('DATABASE_POOL_MAX', 10) },
     },
-    postgres: {
+    /* postgres: {
       connection: {
         connectionString: env('DATABASE_URL'),
         host: env('DATABASE_HOST', 'localhost'),
@@ -42,6 +42,56 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
         schema: env('DATABASE_SCHEMA', 'public'),
       },
       pool: { min: env.int('DATABASE_POOL_MIN', 2), max: env.int('DATABASE_POOL_MAX', 10) },
+    } */
+   postgres: {
+      connection: {
+        host: env(
+          "DATABASE_HOST",
+          "127.0.0.1"
+        ),
+
+        port: env.int(
+          "DATABASE_PORT",
+          5432
+        ),
+
+        database: env(
+          "DATABASE_NAME",
+          "izicasa"
+        ),
+
+        user: env(
+          "DATABASE_USERNAME",
+          "postgres"
+        ),
+
+        password: env(
+          "DATABASE_PASSWORD",
+          "passeradmin"
+        ),
+
+        ssl: env.bool(
+          "DATABASE_SSL",
+          false
+        ),
+
+        schema: env(
+          "DATABASE_SCHEMA",
+          "public"
+        ),
+      },
+
+      pool: {
+        min: env.int(
+          "DATABASE_POOL_MIN",
+          2
+        ),
+
+        max: env.int(
+          "DATABASE_POOL_MAX",
+          10
+        ),
+      },
     },
     sqlite: {
       connection: {
