@@ -135,6 +135,12 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
     },
   };
 
+  console.log("DATABASE_CLIENT =", client);
+
+  console.log(
+    "DATABASE_URL =",
+    env("DATABASE_URL")
+  );
   return {
     connection: {
       client,
