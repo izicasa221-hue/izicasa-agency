@@ -1,0 +1,34 @@
+# dependencies
+node_modules
+
+# next
+.next
+out
+
+# strapi
+.cache
+build
+dist
+
+# env
+.env
+.env.local
+.env.production
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# uploads
+backend/public/uploads
+
+# vscode
+.vscode
+
+# turbopack
+.turbo

@@ -1,0 +1,86 @@
+{
+  "kind": "collectionType",
+  "collectionName": "quote_requests",
+  "info": {
+    "singularName": "quote-request",
+    "pluralName": "quote-requests",
+    "displayName": "Quote Request"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fullName": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    },
+    "projectType": {
+      "type": "enumeration",
+      "enum": [
+        "Website",
+        "Branding",
+        "Marketing",
+        "Mobile App",
+        "Community Management",
+        "Production Vidéo",
+        "Autre"
+      ]
+    },
+    "budget": {
+      "type": "enumeration",
+      "enum": [
+        "Moins 500k CFA",
+        "Plus de 500k  et moins 1M CFA",
+        "Plus de 1M  et moins 3M CFA",
+        "plus de 3M et moins de 5M CFA",
+        "plus de 5M CFA"
+      ]
+    },
+    "timeline": {
+      "type": "enumeration",
+      "enum": [
+        "Urgent",
+        "Un mois",
+        "Deux à trois mois",
+        "Flexible"
+      ]
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "attachments": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "statut": {
+      "type": "enumeration",
+      "enum": [
+        "Nouveau",
+        "En cours",
+        "Traité",
+        "Archivé"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "services": {
+      "type": "json"
+    }
+  }
+}
