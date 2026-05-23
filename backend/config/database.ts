@@ -43,7 +43,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
       },
       pool: { min: env.int('DATABASE_POOL_MIN', 2), max: env.int('DATABASE_POOL_MAX', 10) },
     } */
-   postgres: {
+   /* postgres: {
       connection: {
         host: env(
           "DATABASE_HOST",
@@ -74,6 +74,40 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
           "DATABASE_SSL",
           false
         ),
+
+        schema: env(
+          "DATABASE_SCHEMA",
+          "public"
+        ),
+      },
+
+      pool: {
+        min: env.int(
+          "DATABASE_POOL_MIN",
+          2
+        ),
+
+        max: env.int(
+          "DATABASE_POOL_MAX",
+          10
+        ),
+      },
+    } */
+   postgres: {
+      connection: {
+        connectionString:
+          env("DATABASE_URL"),
+
+        ssl:
+          env.bool(
+            "DATABASE_SSL",
+            true
+          )
+            ? {
+                rejectUnauthorized:
+                  false,
+              }
+            : false,
 
         schema: env(
           "DATABASE_SCHEMA",
