@@ -37,6 +37,7 @@ const schema = z.object({
     .min(2),
 
   email: z
+    .string()
     .email(),
 
   company:

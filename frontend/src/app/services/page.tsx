@@ -34,22 +34,41 @@ import type {
   Statistic,
 } from "@/types/statistic";
 
+export const dynamic = "force-dynamic";
+
 export default async function ServicesPage() {
-  const servicesData =
-    await getServices();
+  let services: MappedService[] = [];
+  let statistics: Statistic[] = [];
 
-  const services: MappedService[] =
-    servicesData.map(
-      mapService
+  try {
+    const servicesData =
+      await getServices();
+
+    services =
+      servicesData.map(
+        mapService
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch services:",
+      error
     );
+  }
 
-  const statisticsData =
-    await getStatistics();
+  try {
+    const statisticsData =
+      await getStatistics();
 
-  const statistics: Statistic[] =
-    statisticsData.map(
-      mapStatistic
+    statistics =
+      statisticsData.map(
+        mapStatistic
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch statistics:",
+      error
     );
+  }
 
   return (
     <main className="relative overflow-hidden">

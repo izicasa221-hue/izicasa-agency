@@ -17,17 +17,28 @@ export const metadata: Metadata = {
     "Réalisations | Izicasa Sénégal",
 
   description:
-    "Découvrez les réalisations premium d’Izicasa Sénégal : branding, développement web, marketing digital et expériences immersives.",
+    "Découvrez les réalisations premium d'Izicasa Sénégal : branding, développement web, marketing digital et expériences immersives.",
 };
 
-export default async function PortfolioPage() {
-  const projectsData =
-    await getProjects();
+export const dynamic = "force-dynamic";
 
-  const projects =
-    projectsData.map(
-      mapProject
+export default async function PortfolioPage() {
+  let projects: ReturnType<typeof mapProject>[] = [];
+
+  try {
+    const projectsData =
+      await getProjects();
+
+    projects =
+      projectsData.map(
+        mapProject
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch projects:",
+      error
     );
+  }
 
   return (
     <main className="relative overflow-hidden">
@@ -57,10 +68,7 @@ export default async function PortfolioPage() {
           </h1>
 
           <p className="mt-10 text-xl leading-relaxed text-(--foreground)/70 max-w-4xl mx-auto">
-            Découvrez une sélection de projets
-            créatifs et d’expériences digitales
-            conçues pour accompagner la croissance
-            des marques ambitieuses.
+            {"Découvrez une sélection de projets créatifs et d'expériences digitales conçues pour accompagner la croissance des marques ambitieuses."}
           </p>
         </div>
       </section>

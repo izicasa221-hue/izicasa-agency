@@ -2,11 +2,22 @@ import {
   getServices,
 } from "@/services/get-services";
 
-export default async function TestPage() {
-  const services =
-    await getServices();
+export const dynamic = "force-dynamic";
 
-  console.log(services);
+export default async function TestPage() {
+  let services = [];
+
+  try {
+    services =
+      await getServices();
+
+    console.log(services);
+  } catch (error) {
+    console.error(
+      "Failed to fetch services for test page:",
+      error
+    );
+  }
 
   return (
     <pre className="p-10 text-sm">

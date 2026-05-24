@@ -8,12 +8,23 @@ import {
 
 import BlogClient from "./blog-client";
 
-export default async function BlogPage() {
-  const postsData =
-    await getBlogPosts();
+export const dynamic = "force-dynamic";
 
-  const posts =
-    postsData.map(mapBlogPost);
+export default async function BlogPage() {
+  let posts: ReturnType<typeof mapBlogPost>[] = [];
+
+  try {
+    const postsData =
+      await getBlogPosts();
+
+    posts =
+      postsData.map(mapBlogPost);
+  } catch (error) {
+    console.error(
+      "Failed to fetch blog posts:",
+      error
+    );
+  }
 
   return (
     <BlogClient posts={posts} />

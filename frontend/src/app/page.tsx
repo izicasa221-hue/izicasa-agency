@@ -19,14 +19,25 @@ import type {
   Statistic,
 } from "@/types/statistic";
 
-export default async function HomePage() {
-  const statisticsData =
-    await getStatistics();
+export const dynamic = "force-dynamic";
 
-  const statistics: Statistic[] =
-    statisticsData.map(
-      mapStatistic
+export default async function HomePage() {
+  let statistics: Statistic[] = [];
+
+  try {
+    const statisticsData =
+      await getStatistics();
+
+    statistics =
+      statisticsData.map(
+        mapStatistic
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch statistics:",
+      error
     );
+  }
 
   return (
     <>

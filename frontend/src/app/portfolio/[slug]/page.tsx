@@ -23,23 +23,36 @@ interface Props {
   }>;
 }
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: Props) {
   const { slug } =
     await params;
 
-  const projectData =
-    await getProjectBySlug(slug);
+  let project;
 
-  if (!projectData) {
+  try {
+    const projectData =
+      await getProjectBySlug(slug);
+
+    if (!projectData) {
+      return {};
+    }
+
+    project =
+      mapProjectDetail(
+        projectData
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch project for metadata:",
+      error
+    );
+
     return {};
   }
-
-  const project =
-    mapProjectDetail(
-      projectData
-    );
 
   return {
     title: project.title,
@@ -66,17 +79,28 @@ export default async function ProjectPage({
   const { slug } =
     await params;
 
-  const projectData =
-    await getProjectBySlug(slug);
+  let project;
 
-  if (!projectData) {
+  try {
+    const projectData =
+      await getProjectBySlug(slug);
+
+    if (!projectData) {
+      notFound();
+    }
+
+    project =
+      mapProjectDetail(
+        projectData
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch project:",
+      error
+    );
+
     notFound();
   }
-
-  const project =
-    mapProjectDetail(
-      projectData
-    );
 
   return (
     <main className="relative overflow-hidden">

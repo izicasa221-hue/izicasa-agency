@@ -22,20 +22,7 @@ interface Props {
   }>;
 }
 
-export async function generateStaticParams() {
-  const postsData =
-    await getBlogPosts();
-
-  const posts =
-    postsData.map(mapBlogPost);
-
-  return posts.map(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (post: any) => ({
-      slug: post.slug,
-    })
-  );
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -43,15 +30,26 @@ export async function generateMetadata({
   const { slug } =
     await params;
 
-  const postData =
-    await getBlogPostBySlug(slug);
+  let post;
 
-  if (!postData) {
+  try {
+    const postData =
+      await getBlogPostBySlug(slug);
+
+    if (!postData) {
+      return {};
+    }
+
+    post =
+      mapBlogPost(postData);
+  } catch (error) {
+    console.error(
+      "Failed to fetch blog post for metadata:",
+      error
+    );
+
     return {};
   }
-
-  const post =
-    mapBlogPost(postData);
 
   return {
     title: post.seoTitle,
@@ -78,15 +76,26 @@ export default async function BlogPostPage({
   const { slug } =
     await params;
 
-  const postData =
-    await getBlogPostBySlug(slug);
+  let post;
 
-  if (!postData) {
+  try {
+    const postData =
+      await getBlogPostBySlug(slug);
+
+    if (!postData) {
+      notFound();
+    }
+
+    post =
+      mapBlogPost(postData);
+  } catch (error) {
+    console.error(
+      "Failed to fetch blog post:",
+      error
+    );
+
     notFound();
   }
-
-  const post =
-    mapBlogPost(postData);
 
   return (
     <main>

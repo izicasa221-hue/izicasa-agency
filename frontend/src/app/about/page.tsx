@@ -96,52 +96,89 @@ interface MappedTeamMember {
   photo: string | null;
 }
 
+export const dynamic = "force-dynamic";
+
 export default async function AboutPage() {
-  /* const aboutData =
-    await getAbout(); */
+  let values: Value[] = [];
+  let timeline: TimelineEvent[] = [];
+  let statistics: Statistic[] = [];
+  let partners: Partner[] = [];
+  let team: MappedTeamMember[] = [];
 
-  const valuesData =
-    await getValues();
+  try {
+    const valuesData =
+      await getValues();
 
-  const timelineData =
-    await getTimelineEvents();
-
-  const statisticsData =
-    await getStatistics();
-
-  const partnersData =
-    await getPartners();
-
-  const teamData =
-    await getTeamMembers();
-
-  /* const about: AboutPage =
-    mapAbout(aboutData); */
-
-  const values: Value[] =
-    valuesData.map(
-      mapValue
+    values =
+      valuesData.map(
+        mapValue
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch values:",
+      error
     );
+  }
 
-  const timeline: TimelineEvent[] =
-    timelineData.map(
-      mapTimelineEvent
-    );
+  try {
+    const timelineData =
+      await getTimelineEvents();
 
-  const statistics: Statistic[] =
-    statisticsData.map(
-      mapStatistic
+    timeline =
+      timelineData.map(
+        mapTimelineEvent
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch timeline events:",
+      error
     );
+  }
 
-  const partners: Partner[] =
-    partnersData.map(
-      mapPartner
-    );
+  try {
+    const statisticsData =
+      await getStatistics();
 
-  const team: MappedTeamMember[] =
-    teamData.map(
-      mapTeamMember
+    statistics =
+      statisticsData.map(
+        mapStatistic
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch statistics:",
+      error
     );
+  }
+
+  try {
+    const partnersData =
+      await getPartners();
+
+    partners =
+      partnersData.map(
+        mapPartner
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch partners:",
+      error
+    );
+  }
+
+  try {
+    const teamData =
+      await getTeamMembers();
+
+    team =
+      teamData.map(
+        mapTeamMember
+      );
+  } catch (error) {
+    console.error(
+      "Failed to fetch team members:",
+      error
+    );
+  }
 
   return (
     <main className="relative overflow-hidden">
