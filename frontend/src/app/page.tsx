@@ -1,4 +1,4 @@
-/* import CTA from "@/components/sections/cta";
+import CTA from "@/components/sections/cta";
 import Hero from "@/components/sections/hero";
 import Portfolio from "@/components/sections/portfolio";
 import Process from "@/components/sections/process";
@@ -60,14 +60,5 @@ export async function generateStaticParams() {
     (project: any) => ({
       slug: project.slug,
     })
-  );
-} */
-export default function HomePage() {
-  return (
-    <main>
-      <h1>
-        IZICASA WORKS
-      </h1>
-    </main>
   );
 }
