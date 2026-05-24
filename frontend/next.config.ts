@@ -8,9 +8,8 @@ const nextConfig: NextConfig = {
       {
         protocol: "http",
 
-        hostname: "127.0.0.1",
+        hostname: "izicasa-agency-production.up.railway.app",
 
-        port: "1337",
       },
     ],
   },
