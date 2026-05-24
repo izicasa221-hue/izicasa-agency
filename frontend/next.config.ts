@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     dangerouslyAllowLocalIP: true,
     remotePatterns: [
       {
-        protocol: "http",
+        protocol: "https",
 
         hostname: "izicasa-agency-production.up.railway.app",
 
