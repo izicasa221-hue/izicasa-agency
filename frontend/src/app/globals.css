@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f8f4;
+  --foreground: #1f2937;
+
+  --primary: #0e6b63;
+  --primary-dark: #084c46;
+
+  --secondary: #e7d64b;
+
+  --muted: #edf2f7;
+
+  --card: rgba(255, 255, 255, 0.7);
+
+  --border: #d1d5db;
+}
+/* DARK MODE */
+
+.dark {
+  --background: #071412;
+
+  --foreground: #f3f4f6;
+
+  --primary: #14b8a6;
+
+  --primary-dark: #0f766e;
+
+  --secondary: #e7d64b;
+
+  --muted: #111827;
+
+  --card: rgba(17, 24, 39, 0.7);
+
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sora);
+  overflow-x: hidden;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    opacity 0.4s ease;
+}
+
+/* UTILITIES */
+
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+.container-custom {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-inline: 2rem;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(
+    to right,
+    #0e6b63,
+    #e7d64b
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+
+::selection {
+  background: var(--secondary);
+  color: var(--primary-dark);
+}
+
+.noise-bg {
+  position: relative;
+}
+
+.noise-bg::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    url("https://grainy-gradients.vercel.app/noise.svg");
+
+  opacity: 0.04;
+
+  pointer-events: none;
+}
+
+* {
+  cursor: none;
+}
+
+@media (max-width: 1024px) {
+  * {
+    cursor: auto;
+  }
+}

@@ -1,0 +1,509 @@
+import Image from "next/image";
+
+import Link from "next/link";
+
+import { Metadata } from "next";
+
+import {
+  ArrowUpRight,
+  Check,
+} from "lucide-react";
+
+// import {
+//   getAbout,
+// } from "@/services/get-about";
+
+import {
+  getValues,
+} from "@/services/get-values";
+
+import {
+  getTimelineEvents,
+} from "@/services/get-timeline-events";
+
+import {
+  getStatistics,
+} from "@/services/get-statistics";
+
+import {
+  getPartners,
+} from "@/services/get-partners";
+
+import {
+  getTeamMembers,
+} from "@/services/get-team-members";
+
+/* import {
+  mapAbout,
+} from "@/mappers/about-mapper"; */
+
+import {
+  mapValue,
+} from "@/mappers/value-mapper";
+
+import {
+  mapTimelineEvent,
+} from "@/mappers/timeline-event-mapper";
+
+import {
+  mapStatistic,
+} from "@/mappers/statistic-mapper";
+
+import {
+  mapPartner,
+} from "@/mappers/partner-mapper";
+
+import {
+  mapTeamMember,
+} from "@/mappers/team-member-mapper";
+
+import type {
+  Statistic,
+} from "@/types/statistic";
+
+import type {
+  Value,
+} from "@/types/value";
+
+import type {
+  TimelineEvent,
+} from "@/types/timeline-event";
+
+import type {
+  Partner,
+} from "@/types/partner";
+
+import type {
+  AboutPage,
+} from "@/types/about";
+import Reveal from "@/components/animations/reveal";
+
+export const metadata: Metadata = {
+  title:
+    "À propos | Izicasa Sénégal",
+
+  description:
+    "Découvrez Izicasa Sénégal, agence digitale premium spécialisée en branding, développement web et marketing digital.",
+};
+
+interface MappedTeamMember {
+  id: number;
+  name: string;
+  role: string;
+  bio: string;
+  linkedin: string | null;
+  facebook: string | null;
+  photo: string | null;
+}
+
+export default async function AboutPage() {
+  /* const aboutData =
+    await getAbout(); */
+
+  const valuesData =
+    await getValues();
+
+  const timelineData =
+    await getTimelineEvents();
+
+  const statisticsData =
+    await getStatistics();
+
+  const partnersData =
+    await getPartners();
+
+  const teamData =
+    await getTeamMembers();
+
+  /* const about: AboutPage =
+    mapAbout(aboutData); */
+
+  const values: Value[] =
+    valuesData.map(
+      mapValue
+    );
+
+  const timeline: TimelineEvent[] =
+    timelineData.map(
+      mapTimelineEvent
+    );
+
+  const statistics: Statistic[] =
+    statisticsData.map(
+      mapStatistic
+    );
+
+  const partners: Partner[] =
+    partnersData.map(
+      mapPartner
+    );
+
+  const team: MappedTeamMember[] =
+    teamData.map(
+      mapTeamMember
+    );
+
+  return (
+    <main className="relative overflow-hidden">
+      {/* HERO */}
+      <Reveal>
+        <section className="relative min-h-screen flex items-center overflow-hidden">
+        {/* BG */}
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-0 left-0 w-175 h-175 rounded-full bg-(--primary)/5 blur-3xl" />
+
+          <div className="absolute bottom-0 right-0 w-175 h-175 rounded-full bg-(--secondary)/10 blur-3xl" />
+        </div>
+
+        <div className="container-custom grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+          {/* LEFT */}
+          <div>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-(--secondary)/20 border border-(--secondary)/30 mb-8">
+              <div className="w-2 h-2 rounded-full bg-(--secondary)" />
+
+              <span className="text-sm font-medium text-(--primary)">
+                À propos d’Izicasa
+              </span>
+            </div>
+
+            <h1 className="text-5xl md:text-7xl font-black leading-[0.95] text-(--foreground)">
+              Nous créons des
+              <span className="gradient-text block">
+                expériences digitales
+              </span>
+              qui marquent.
+            </h1>
+
+            <p className="mt-10 text-xl leading-relaxed text-(--foreground)/70">
+              Izicasa Sénégal accompagne les
+              entreprises, marques et entrepreneurs
+              dans leur transformation digitale grâce
+              à des solutions créatives, modernes et
+              performantes.
+            </p>
+
+            <div className="flex flex-wrap gap-5 mt-12">
+              <Link
+                href="/devis"
+                className="inline-flex items-center gap-3 rounded-full bg-linear-to-r from-(--primary) to-(--primary-dark) text-white px-8 py-4 font-semibold hover:scale-105 transition-transform"
+              >
+                Parler de votre projet
+
+                <ArrowUpRight size={20} />
+              </Link>
+
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center gap-3 rounded-full border border-(--border) px-8 py-4 font-semibold"
+              >
+                Voir nos réalisations
+              </Link>
+            </div>
+          </div>
+
+          {/* RIGHT */}
+          <div className="relative">
+            <div className="relative aspect-4/5 overflow-hidden rounded-[3rem]">
+              <Image
+                src="/logo.png"
+                alt="Izicasa"
+                fill
+                priority
+                sizes="40vw"
+                className="object-cover"
+              />
+            </div>
+
+            {/* FLOATING CARD */}
+            <div className="absolute -bottom-10 -left-10 rounded-4xl border border-white/10 bg-white/70 dark:bg-black/50 backdrop-blur-2xl p-8 shadow-2xl">
+              <p className="text-5xl font-black text-(--primary)">
+                +120
+              </p>
+
+              <p className="mt-2 text-(--foreground)/70">
+                projets accompagnés
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      </Reveal>
+
+      {/* STORY */}
+      <Reveal>
+        {/* STORY */}
+      <section className="section-padding">
+        <div className="container-custom max-w-5xl">
+          <div className="text-center">
+            <h2 className="text-4xl md:text-6xl font-black leading-tight">
+              Une vision moderne
+              <span className="gradient-text block">
+                du digital
+              </span>
+            </h2>
+
+            <p className="mt-10 text-xl leading-relaxed text-(--foreground)/70">
+              Notre mission est d’aider les entreprises
+              africaines à construire une présence digitale
+              forte grâce à des expériences immersives,
+              des identités visuelles premium et des
+              stratégies performantes.
+            </p>
+          </div>
+        </div>
+      </section>
+      </Reveal>
+
+      {/* STATS */}
+      <Reveal>
+        <section className="pb-32">
+        <div className="container-custom">
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-8">
+            {statistics.map(
+              (stat: Statistic) => (
+                <div
+                  key={stat.id}
+                  className="rounded-4xl border border-(--border) bg-(--card)/70 backdrop-blur-xl p-10 text-center"
+                >
+                  <p className="text-5xl md:text-6xl font-black gradient-text">
+                    {stat.value}
+                  </p>
+
+                  <p className="mt-4 text-(--foreground)/70">
+                    {stat.label}
+                  </p>
+                </div>
+              )
+            )}
+          </div>
+        </div>
+      </section>
+      </Reveal>
+      
+
+      {/* VALUES */}
+      <Reveal>
+        <section className="pb-32">
+        <div className="container-custom">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+            {values.map(
+              (value: Value) => (
+                <div
+                  key={value.id}
+                  className="rounded-4xl border border-(--border) bg-(--card) p-8 backdrop-blur-xl"
+                >
+                  <div className="w-14 h-14 rounded-2xl bg-(--primary)/10 flex items-center justify-center text-(--primary)">
+                    <Check />
+                  </div>
+
+                  <h3 className="mt-8 text-2xl font-bold">
+                    {value.title}
+                  </h3>
+
+                  <p className="mt-5 text-(--foreground)/70 leading-relaxed">
+                    {
+                      value.description
+                    }
+                  </p>
+                </div>
+              )
+            )}
+          </div>
+        </div>
+      </section>
+      </Reveal>
+
+      {/* TIMELINE */}
+      <Reveal>
+        <section className="pb-32">
+        <div className="container-custom max-w-5xl">
+          <div className="text-center">
+            <h2 className="text-4xl md:text-6xl font-black">
+              Notre évolution
+            </h2>
+          </div>
+
+          <div className="mt-24 space-y-12">
+            {timeline.map(
+              (item: TimelineEvent) => (
+                <div
+                  key={item.id}
+                  className="grid grid-cols-[120px_1fr] gap-10 items-start"
+                >
+                  <div className="text-3xl font-black text-(--primary)">
+                    {item.year}
+                  </div>
+
+                  <div className="rounded-4xl border border-(--border) bg-(--card) p-8">
+                    <h3 className="text-2xl font-bold">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-5 text-(--foreground)/70 leading-relaxed">
+                      {
+                        item.description
+                      }
+                    </p>
+                  </div>
+                </div>
+              )
+            )}
+          </div>
+        </div>
+      </section>
+      </Reveal>
+      
+
+      {/* TEAM */}
+      <Reveal>
+        <section className="pb-32">
+        <div className="container-custom">
+          <div className="text-center">
+            <h2 className="text-4xl md:text-6xl font-black">
+              Une équipe passionnée
+            </h2>
+
+            <p className="mt-6 max-w-3xl mx-auto text-xl text-(--foreground)/70">
+              Des créatifs, développeurs et stratèges
+              réunis autour d&rsquo;une même vision :
+              créer des expériences digitales premium.
+            </p>
+          </div>
+
+          <div className="mt-20 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10">
+            {team.map(
+              (member: MappedTeamMember) => (
+                <div
+                  key={member.id}
+                  className="group rounded-[2.5rem] overflow-hidden border border-(--border) bg-(--card)"
+                >
+                  {/* IMAGE */}
+                  <div className="relative h-110 overflow-hidden">
+                    <Image
+                      src={
+                        member.photo ||
+                        "/images/team/team-1.jpg"
+                      }
+                      alt={
+                        member.name
+                      }
+                      fill
+                      sizes="33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* CONTENT */}
+                  <div className="p-8">
+                    <h3 className="text-2xl font-bold">
+                      {
+                        member.name
+                      }
+                    </h3>
+
+                    <p className="mt-3 text-(--foreground)/60">
+                      {
+                        member.role
+                      }
+                    </p>
+
+                    <p className="mt-5 text-(--foreground)/70 leading-relaxed">
+                      {member.bio}
+                    </p>
+                  </div>
+                </div>
+              )
+            )}
+          </div>
+        </div>
+      </section>
+      </Reveal>
+      
+      {/* PARTNERS */}
+      <Reveal>
+        <section className="pb-32">
+        <div className="container-custom">
+          <div className="text-center">
+            <p className="text-sm uppercase tracking-[0.3em] text-(--foreground)/40">
+              Ils nous font confiance
+            </p>
+          </div>
+
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-10 items-center opacity-70">
+            {partners.map(
+              (partner: Partner) => (
+                <a
+                  key={partner.id}
+                  href={
+                    partner.website ||
+                    "#"
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-center rounded-3xl border border-(--border) bg-(--card)/50 backdrop-blur-xl p-6 hover:border-(--primary)/30 transition-all"
+                >
+                  {partner.logo ? (
+                    <div className="relative w-full h-16">
+                      <Image
+                        src={partner.logo}
+                        alt={partner.name}
+                        fill
+                        sizes="150px"
+                        className="object-contain grayscale group-hover:grayscale-0 transition-all"
+                      />
+                    </div>
+                  ) : (
+                    <div className="text-xl font-black text-center">
+                      {partner.name}
+                    </div>
+                  )}
+                  
+                </a>
+              )
+            )}
+          </div>
+        </div>
+      </section>
+      </Reveal>
+      
+
+      {/* CTA */}
+      <Reveal>
+        <section className="pb-32">
+        <div className="container-custom">
+          <div className="relative overflow-hidden rounded-[3rem] bg-linear-to-br from-(--primary) to-(--primary-dark) p-16 md:p-24 text-center">
+            <div className="absolute inset-0 opacity-20">
+              <div className="absolute top-0 left-0 w-125 h-125 rounded-full bg-white/20 blur-3xl" />
+
+              <div className="absolute bottom-0 right-0 w-125 h-125 rounded-full bg-(--secondary)/30 blur-3xl" />
+            </div>
+
+            <div className="relative z-10">
+              <h2 className="text-4xl md:text-6xl font-black leading-tight text-white">
+                Construisons votre
+                présence digitale
+              </h2>
+
+              <p className="mt-8 max-w-3xl mx-auto text-xl text-white/70 leading-relaxed">
+                Discutons ensemble de votre projet
+                et créons une expérience digitale
+                premium adaptée à votre marque.
+              </p>
+
+              <Link
+                href="/devis"
+                className="inline-flex items-center gap-3 mt-12 rounded-full bg-white text-(--primary-dark) px-10 py-5 font-semibold text-lg hover:scale-105 transition-transform"
+              >
+                Démarrer un projet
+
+                <ArrowUpRight size={22} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      </Reveal>
+      
+    </main>
+  );
+}
