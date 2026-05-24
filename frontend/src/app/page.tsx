@@ -6,17 +6,10 @@ import Services from "@/components/sections/services";
 import Stats from "@/components/sections/stats";
 import Testimonials from "@/components/sections/testimonials";
 import WhyChooseUs from "@/components/sections/why-choose-us";
-import {
-  getProjects,
-} from "@/services/get-projects";
 
 import {
   getStatistics,
 } from "@/services/get-statistics";
-
-import {
-  mapProject,
-} from "@/mappers/project-mapper";
 
 import {
   mapStatistic,
@@ -46,19 +39,5 @@ export default async function HomePage() {
       <Testimonials />
       <CTA />
     </>
-  );
-}
-export async function generateStaticParams() {
-  const projectsData =
-    await getProjects();
-
-  const projects =
-    projectsData.map(mapProject);
-
-  return projects.map(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (project: any) => ({
-      slug: project.slug,
-    })
   );
 }
