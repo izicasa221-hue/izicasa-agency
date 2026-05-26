@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
   keywords: [
     "agence digitale Sénégal",
-    "communication digitale Ziguinchor",
+    "communication digitale Sénégal",
     "création site web Sénégal",
     "marketing digital Sénégal",
     "branding Sénégal",
