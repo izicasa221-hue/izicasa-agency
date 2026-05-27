@@ -79,7 +79,7 @@ export default function WhyChooseUs() {
             </div>
 
             {/* TITLE */}
-            <h2 className="text-4xl md:text-5xl font-black leading-tight text-gray-900">
+            <h2 className="text-4xl md:text-5xl font-black leading-tight text-(--foreground)">
               Une agence digitale
               <span className="gradient-text block">
                 tournée vers l’impact
@@ -87,7 +87,7 @@ export default function WhyChooseUs() {
             </h2>
 
             {/* DESCRIPTION */}
-            <p className="mt-8 text-lg text-gray-600 leading-relaxed">
+            <p className="mt-8 text-lg text-(--foreground)/70 leading-relaxed">
               Chez Izicasa Sénégal, nous combinons
               créativité, stratégie et innovation
               pour aider les marques à développer
@@ -125,11 +125,11 @@ export default function WhyChooseUs() {
 
                     {/* CONTENT */}
                     <div>
-                      <h3 className="text-xl font-bold text-gray-900">
+                      <h3 className="text-xl font-bold text-(--foreground)">
                         {feature.title}
                       </h3>
 
-                      <p className="mt-2 text-gray-600 leading-relaxed">
+                      <p className="mt-2 text-(--foreground)/70 leading-relaxed">
                         {feature.description}
                       </p>
                     </div>
@@ -156,7 +156,7 @@ export default function WhyChooseUs() {
             className="relative"
           >
             {/* MAIN CARD */}
-            <div className="relative bg-white/70 backdrop-blur-xl border border-white/50 rounded-[2.5rem] p-10 shadow-2xl shadow-black/5 overflow-hidden">
+            <div className="relative bg-(--card) backdrop-blur-xl border border-(--border)/50 rounded-[2.5rem] p-10 shadow-2xl shadow-black/5 overflow-hidden">
               {/* TOP SHAPE */}
               <div className="absolute top-0 right-0 w-40 h-40 bg-[#e7d64b]/20 rounded-full blur-3xl" />
 
@@ -165,11 +165,11 @@ export default function WhyChooseUs() {
                 {/* HEADER */}
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-2xl font-black text-gray-900">
-                      Croissance Digitale
-                    </h3>
+                      <h3 className="text-2xl font-black text-(--foreground)">
+                        Croissance Digitale
+                      </h3>
 
-                    <p className="text-gray-500 mt-1">
+                      <p className="text-(--foreground)/60 mt-1">
                       Performance & Innovation
                     </p>
                   </div>
@@ -206,7 +206,7 @@ export default function WhyChooseUs() {
                       +50
                     </h4>
 
-                    <p className="text-gray-600 mt-2">
+                    <p className="text-(--foreground)/70 mt-2">
                       Projets livrés
                     </p>
                   </motion.div>
@@ -221,7 +221,7 @@ export default function WhyChooseUs() {
                       +30
                     </h4>
 
-                    <p className="text-gray-600 mt-2">
+                    <p className="text-(--foreground)/70 mt-2">
                       Clients satisfaits
                     </p>
                   </motion.div>
@@ -238,7 +238,7 @@ export default function WhyChooseUs() {
                 duration: 4,
                 repeat: Infinity,
               }}
-              className="absolute -bottom-10 -left-10 bg-white rounded-3xl p-6 shadow-xl border border-gray-100"
+              className="absolute -bottom-10 -left-10 bg-(--card) rounded-3xl p-6 shadow-xl border border-(--border)/50"
             >
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-(--secondary) flex items-center justify-center text-(--primary) text-2xl font-black">
@@ -246,11 +246,11 @@ export default function WhyChooseUs() {
                 </div>
 
                 <div>
-                  <h4 className="font-bold text-gray-900">
+                  <h4 className="font-bold text-(--foreground)">
                     Excellence Créative
                   </h4>
 
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-(--foreground)/60">
                     Design & Communication
                   </p>
                 </div>

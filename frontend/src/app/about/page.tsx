@@ -204,19 +204,15 @@ export default async function AboutPage() {
             </div>
 
             <h1 className="text-5xl md:text-7xl font-black leading-[0.95] text-(--foreground)">
-              Nous créons des
+              Créée en 2022 à Ziguinchor,
               <span className="gradient-text block">
-                expériences digitales
+                la 1ʳᵉ agence digitale
               </span>
-              qui marquent.
+              de Casamance.
             </h1>
 
             <p className="mt-10 text-xl leading-relaxed text-(--foreground)/70">
-              Izicasa Sénégal accompagne les
-              entreprises, marques et entrepreneurs
-              dans leur transformation digitale grâce
-              à des solutions créatives, modernes et
-              performantes.
+              IziCasa Sénégal est une agence de communication digitale et multimédia spécialisée dans l&rsquo;accompagnement des organisations vers une présence numérique moderne, cohérente et performante. Avec plus de <strong>150 projets</strong> réalisés et <strong>5 ans d&rsquo;expertise cumulée</strong>, nous sommes le partenaire de confiance des entreprises, institutions et ONG pour une communication et gestion numériques impactantes et efficaces.
             </p>
 
             <div className="flex flex-wrap gap-5 mt-12">
@@ -240,21 +236,20 @@ export default async function AboutPage() {
 
           {/* RIGHT */}
           <div className="relative">
-            <div className="relative aspect-4/5 overflow-hidden rounded-[3rem]">
+          <div className="relative aspect-4/5 overflow-hidden rounded-[3rem] flex items-center justify-center bg-(--primary)/5">
               <Image
-                src="/logo.png"
+                src="/logo_izi.png"
                 alt="Izicasa"
-                fill
+                width={260}
+                height={260}
                 priority
-                sizes="40vw"
-                className="object-cover"
               />
             </div>
 
             {/* FLOATING CARD */}
             <div className="absolute -bottom-10 -left-10 rounded-4xl border border-white/10 bg-white/70 dark:bg-black/50 backdrop-blur-2xl p-8 shadow-2xl">
               <p className="text-5xl font-black text-(--primary)">
-                +120
+                +150
               </p>
 
               <p className="mt-2 text-(--foreground)/70">
@@ -273,18 +268,18 @@ export default async function AboutPage() {
         <div className="container-custom max-w-5xl">
           <div className="text-center">
             <h2 className="text-4xl md:text-6xl font-black leading-tight">
-              Une vision moderne
+              L&rsquo;image est un
               <span className="gradient-text block">
-                du digital
+                Capital
               </span>
             </h2>
 
             <p className="mt-10 text-xl leading-relaxed text-(--foreground)/70">
-              Notre mission est d’aider les entreprises
-              africaines à construire une présence digitale
-              forte grâce à des expériences immersives,
-              des identités visuelles premium et des
-              stratégies performantes.
+              Notre mission est d&rsquo;aider les entreprises à communiquer efficacement avec leur public cible en ligne, en utilisant des stratégies de communication digitale innovantes et adaptées. Nous proposons des solutions créatives, impactantes et adaptées au contexte de chaque client, afin de renforcer leur visibilité et leur influence.
+            </p>
+
+            <p className="mt-8 text-xl leading-relaxed text-(--foreground)/70">
+              L&rsquo;approche pédagogique de nos formations est majoritairement pratique et limitée à <strong>2 mois</strong>, afin de favoriser une insertion rapide sur le marché du travail ou le lancement d&rsquo;activités entrepreneuriales.
             </p>
           </div>
         </div>
@@ -508,7 +503,7 @@ export default async function AboutPage() {
       <Reveal>
         <section className="pb-32">
         <div className="container-custom">
-          <div className="relative overflow-hidden rounded-[3rem] bg-linear-to-br from-(--primary) to-(--primary-dark) p-16 md:p-24 text-center">
+          <div className="relative overflow-hidden rounded-[3rem] bg-linear-to-br from-(--primary) to-(--primary-dark) dark:from-[#0a1e1c] dark:to-[#051411] p-16 md:p-24 text-center">
             <div className="absolute inset-0 opacity-20">
               <div className="absolute top-0 left-0 w-125 h-125 rounded-full bg-white/20 blur-3xl" />
 
@@ -517,14 +512,14 @@ export default async function AboutPage() {
 
             <div className="relative z-10">
               <h2 className="text-4xl md:text-6xl font-black leading-tight text-white">
-                Construisons votre
-                présence digitale
+                Proposons des solutions
+                <span className="block text-(--secondary)">
+                  innovantes et adaptées
+                </span>
               </h2>
 
               <p className="mt-8 max-w-3xl mx-auto text-xl text-white/70 leading-relaxed">
-                Discutons ensemble de votre projet
-                et créons une expérience digitale
-                premium adaptée à votre marque.
+                Notre vision est d&rsquo;aider les entreprises à se connecter avec leur public cible et à atteindre leurs objectifs de présence en ligne, grâce à des stratégies digitales innovantes pensées pour l&rsquo;ère du numérique.
               </p>
 
               <Link

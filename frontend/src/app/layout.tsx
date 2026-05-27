@@ -110,11 +110,11 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/logo.png",
+    icon: "/logo_izi.png",
 
-    shortcut: "/logo.png",
+    shortcut: "/logo_izi.png",
 
-    apple: "/logo.png",
+    apple: "/logo_izi.png",
   },
 };
 

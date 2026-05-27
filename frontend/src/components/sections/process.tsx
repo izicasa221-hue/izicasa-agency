@@ -164,7 +164,7 @@ export default function Process() {
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-linear-to-br from-(--primary)/5 to-(--secondary)/10" />
 
                     {/* NUMBER */}
-                    <div className="relative text-7xl font-black text-gray-100 leading-none">
+                    <div className="relative text-7xl font-black text-(--foreground)/10 leading-none">
                       {step.number}
                     </div>
 

@@ -175,26 +175,24 @@ export default async function ServicesPage() {
 
                   <p className="mt-8 text-xl leading-relaxed text-(--foreground)/70">
                     {
-                      service.description
+                      service.shortDescription
                     }
                   </p>
 
                   {/* BENEFITS */}
-                  <div className="mt-10 space-y-5">
-                    {[
-                      "Approche stratégique premium",
-                      "Solutions modernes & performantes",
-                      "Optimisation conversion & SEO",
-                    ].map(
-                      (
-                        item
-                      ) => (
+                  {service.description
+                    .split("\n")
+                    .filter(Boolean)
+                    .map(
+                      (item) => (
                         <div
                           key={item}
                           className="flex items-center gap-4"
                         >
                           <div className="w-10 h-10 rounded-full bg-(--primary)/10 text-(--primary) flex items-center justify-center">
-                            <Check size={18} />
+                            <Check
+                              size={18}
+                            />
                           </div>
 
                           <p className="text-lg">
@@ -203,7 +201,6 @@ export default async function ServicesPage() {
                         </div>
                       )
                     )}
-                  </div>
 
                   {/* CTA */}
                   <div className="mt-12">

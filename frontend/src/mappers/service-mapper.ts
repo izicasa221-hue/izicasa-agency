@@ -8,6 +8,8 @@ export interface MappedService {
 
   title: string;
 
+  shortDescription:string;
+  
   slug: string;
 
   description: string;
@@ -28,6 +30,8 @@ export function mapService(
       service.documentId,
 
     title: service.title,
+
+    shortDescription:service.shortDescription,
 
     slug: service.slug,
 

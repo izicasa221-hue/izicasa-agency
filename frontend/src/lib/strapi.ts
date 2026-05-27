@@ -37,6 +37,12 @@ export const STRAPI = {
   STATISTICS:
     "/statistics",
 
+  TRAININGS:
+    "/trainings",
+
+  PACKAGES:
+    "/packages",
+
   PARTNERS:
     "/partners",
 

@@ -188,7 +188,7 @@ export default function ContactPage() {
                     </p>
 
                     <h3 className="text-xl font-bold text-(--foreground)">
-                      +221 77 367 99 85
+                      +221 (33 990 27 66 / 77 367 99 85)
                     </h3>
                   </div>
                 </div>
@@ -224,11 +224,11 @@ export default function ContactPage() {
 
             {/* MAP */}
             <div className="overflow-hidden rounded-4xl border border-(--border) h-100">
-              <iframe
-                src="https://maps.google.com/maps?q=ziguinchor&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                className="w-full h-full border-0"
-                loading="lazy"
-              />
+              <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3894.336982234546!2d-16.272215499999998!3d12.5600175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xee7931d68ba58b1%3A0xe921b3bab720f1!2zSXppY2FzYSBTw6luw6lnYWw!5e0!3m2!1sfr!2ssn!4v1779819649184!5m2!1sfr!2ssn" width="600" height="450"
+               className="w-full h-full border-0"
+              loading="lazy"
+               ></iframe>
             </div>
           </div>
 

@@ -155,15 +155,15 @@ export default function Footer() {
       {/* BACKGROUND */}
       <div className="absolute inset-0 -z-10">
         {/* MAIN BG */}
-        <div className="absolute inset-0 bg-linear-to-br from-(--primary) via-[#0b5a53] to-(--primary-dark)" />
+        <div className="absolute inset-0 bg-linear-to-br from-(--primary) via-[#0b5a53] to-(--primary-dark) dark:from-[#0a1e1c] dark:via-[#0b2b26] dark:to-[#051411]" />
 
         {/* BLOBS */}
-        <div className="absolute top-0 left-0 w-125 h-125 rounded-full bg-(--secondary)/10 blur-3xl" />
+        <div className="absolute top-0 left-0 w-125 h-125 rounded-full bg-(--secondary)/10 blur-3xl dark:bg-(--secondary)/5" />
 
-        <div className="absolute bottom-0 right-0 w-125 h-125 rounded-full bg-white/5 blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-125 h-125 rounded-full bg-white/5 blur-3xl dark:bg-white/2" />
 
         {/* GRID */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-size-[70px_70px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-size-[70px_70px] dark:bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)]" />
       </div>
 
       <Container>
@@ -356,7 +356,7 @@ export default function Footer() {
                     className="text-(--secondary)"
                   />
 
-                  <span>+221 77 367 99 85</span>
+                  <span>+221 (33 990 27 66 / 77 367 99 85)</span>
                 </div>
 
                 <div className="flex items-center gap-4 text-white/70">

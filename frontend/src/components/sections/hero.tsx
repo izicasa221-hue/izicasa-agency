@@ -45,16 +45,16 @@ export default function Hero({ statistics }: HeroProps) {
       {/* BACKGROUND */}
       <div className="absolute inset-0 -z-10">
         {/* Gradient principal */}
-        <div className="absolute top-0 left-0 w-full h-full bg-linear-to-br from-[#f8f8f4] via-[#f8f8f4] to-[#e7d64b]/20" />
+        <div className="absolute top-0 left-0 w-full h-full bg-linear-to-br from-[#f8f8f4] via-[#f8f8f4] to-[#e7d64b]/20 dark:from-[#051411] dark:via-[#071412] dark:to-transparent" />
 
         {/* Blob jaune */}
-        <div className="absolute top-20 right-0 w-125 h-125 bg-[#e7d64b]/30 rounded-full blur-3xl" />
+        <div className="absolute top-20 right-0 w-125 h-125 bg-[#e7d64b]/30 rounded-full blur-3xl dark:bg-[#e7d64b]/10" />
 
         {/* Blob vert */}
-        <div className="absolute bottom-0 left-0 w-100 h-100 bg-[#0e6b63]/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-100 h-100 bg-[#0e6b63]/20 rounded-full blur-3xl dark:bg-[#14b8a6]/10" />
 
         {/* Grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-size-[70px_70px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-size-[70px_70px] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)]" />
       </div>
 
       <Container>
@@ -148,7 +148,7 @@ export default function Hero({ statistics }: HeroProps) {
             >
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-(--primary) hover:bg-(--primary-dark) text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 shadow-xl shadow-teal-900/20"
+                className="inline-flex items-center justify-center gap-2 bg-(--primary) hover:bg-(--primary-dark) text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 shadow-xl shadow-teal-900/20 dark:shadow-teal-950/40"
               >
                 Démarrer un projet
 
@@ -157,7 +157,7 @@ export default function Hero({ statistics }: HeroProps) {
 
               <Link
                 href="/portfolio"
-                className="inline-flex items-center justify-center gap-2 border border-gray-300 hover:border-(--primary) bg-(--card)/70 backdrop-blur-sm text-gray-800 px-8 py-4 rounded-full font-semibold transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 border border-(--border) hover:border-(--primary) bg-(--card)/70 backdrop-blur-sm text-(--foreground) px-8 py-4 rounded-full font-semibold transition-all duration-300"
               >
                 <Play size={18} />
 
@@ -230,16 +230,16 @@ export default function Hero({ statistics }: HeroProps) {
                 <div className="h-16 rounded-2xl bg-linear-to-r from-(--primary) to-(--secondary)" />
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="h-40 rounded-2xl bg-[#0e6b63]/10" />
+                  <div className="h-40 rounded-2xl bg-[#0e6b63]/10 dark:bg-[#14b8a6]/10" />
 
                   <div className="space-y-4">
-                    <div className="h-18 rounded-2xl bg-[#e7d64b]/20" />
+                    <div className="h-18 rounded-2xl bg-[#e7d64b]/20 dark:bg-[#e7d64b]/10" />
 
-                    <div className="h-18 rounded-2xl bg-[#0e6b63]/10" />
+                    <div className="h-18 rounded-2xl bg-[#0e6b63]/10 dark:bg-[#14b8a6]/10" />
                   </div>
                 </div>
 
-                <div className="h-24 rounded-2xl bg-[#0e6b63]/10" />
+                <div className="h-24 rounded-2xl bg-[#0e6b63]/10 dark:bg-[#14b8a6]/10" />
               </div>
 
               {/* FLOATING CARD */}
@@ -263,7 +263,7 @@ export default function Hero({ statistics }: HeroProps) {
                       Croissance Digitale
                     </h4>
 
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-(--foreground)/60">
                       Stratégie & Visibilité
                     </p>
                   </div>

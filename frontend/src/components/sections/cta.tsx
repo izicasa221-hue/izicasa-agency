@@ -19,7 +19,7 @@ export default function CTA() {
       {/* BACKGROUND */}
       <div className="absolute inset-0 -z-10">
         {/* MAIN GRADIENT */}
-        <div className="absolute inset-0 bg-linear-to-br from-(--primary) via-[#0b5a53] to-(--primary-dark)" />
+        <div className="absolute inset-0 bg-linear-to-br from-(--primary) via-(--primary-dark) to-(--primary-dark) dark:from-[#0a1e1c] dark:via-[#0b2b26] dark:to-[#051411]" />
 
         {/* LIGHT BLOBS */}
         <div className="absolute top-0 left-0 w-125 h-125 rounded-full bg-(--secondary)/20 blur-3xl" />

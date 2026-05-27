@@ -5,6 +5,7 @@ import Process from "@/components/sections/process";
 import Services from "@/components/sections/services";
 import Stats from "@/components/sections/stats";
 import Testimonials from "@/components/sections/testimonials";
+import Trainings from "@/components/sections/trainings/trainings";
 import WhyChooseUs from "@/components/sections/why-choose-us";
 
 import {
@@ -45,6 +46,7 @@ export default async function HomePage() {
       <Services />
       <WhyChooseUs />
       <Portfolio />
+      <Trainings />
       <Process />
       <Stats statistics={statistics} />
       <Testimonials />

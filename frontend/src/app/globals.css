@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark mode via class (used by next-themes) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f8f8f4;
   --foreground: #1f2937;
@@ -85,8 +88,8 @@ body {
 .gradient-text {
   background: linear-gradient(
     to right,
-    #0e6b63,
-    #e7d64b
+    var(--primary),
+    var(--secondary)
   );
 
   -webkit-background-clip: text;

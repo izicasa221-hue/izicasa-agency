@@ -264,7 +264,7 @@ export default function TestimonialsClient({
                             }
                           </h4>
 
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-(--foreground)/60">
                             {
                               testimonial.role
                             }

@@ -13,6 +13,8 @@ export interface Service {
 
   title: string;
 
+  shortDescription:string;
+
   slug: string;
 
   description: string;
