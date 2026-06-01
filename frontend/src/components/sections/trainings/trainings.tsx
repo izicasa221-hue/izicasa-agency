@@ -1,11 +1,11 @@
 import { getTrainings } from "@/services/get-trainings";
 import { mapTraining } from "@/mappers/training-mapper";
 
-import TrainingsClient from "./trainings-client";
+import TrainingsHomeClient from "./trainings-home-client";
 
 export default async function Trainings() {
   const rawTrainings = await getTrainings();
-  const trainings = rawTrainings.map(mapTraining);
+  const trainings = rawTrainings.map(mapTraining).slice(0, 3);
 
-  return <TrainingsClient trainings={trainings} />;
+  return <TrainingsHomeClient trainings={trainings} />;
 }
