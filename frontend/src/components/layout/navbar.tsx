@@ -146,12 +146,12 @@ export default function Navbar() {
 
             <div className="flex flex-col leading-none">
               <span className="text-2xl font-black tracking-tight text-(--primary)">
-                SENE
+                SN
               </span>
 
-              <span className="text-2xl font-black tracking-tight text-(--secondary)">
+             {/*  <span className="text-2xl font-black tracking-tight text-(--secondary)">
                 GAL
-              </span>
+              </span> */}
             </div>
           </Link>
 
