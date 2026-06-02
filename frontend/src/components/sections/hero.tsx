@@ -97,11 +97,11 @@ export default function Hero({ statistics }: HeroProps) {
                 duration: 0.7,
                 delay: 0.1,
               }}
-              className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight text-(--foreground)"
+              className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight text-(--foreground)"
             >
-              Nous créons
+              Nous créons des
               <span className="gradient-text block">
-                Des expériences digitales
+                expériences digitales
               </span>
               puissantes.
             </motion.h1>
