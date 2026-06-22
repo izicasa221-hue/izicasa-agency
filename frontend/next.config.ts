@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
 
-        hostname: "izicasa-agency-production.up.railway.app",
+        hostname: "api.izicasa.sn",
 
       },
       {

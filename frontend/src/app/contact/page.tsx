@@ -172,7 +172,7 @@ export default function ContactPage() {
                     </p>
 
                     <h3 className="text-xl font-bold text-(--foreground)">
-                      izicasa221@gmail.com
+                      contact@izicasa.sn
                     </h3>
                   </div>
                 </div>
