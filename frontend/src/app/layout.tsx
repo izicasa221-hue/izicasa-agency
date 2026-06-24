@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Sora } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 import Navbar from "@/components/layout/navbar";
@@ -129,6 +130,14 @@ export default function RootLayout({
         className={`${sora.variable} font-sans antialiased`}
       >
         <JsonLd />
+
+        <Script
+          id="metricool"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"4718efc090baba6d20faa9b77598db83"})})`,
+          }}
+        />
         <ThemeProvider>
           <CursorProvider>
             <LoadingProvider>
